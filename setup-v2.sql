@@ -21,7 +21,7 @@ create policy bi on bookings for insert with check(is_admin());
 create policy bu on bookings for update using(is_admin());
 -- prices are worked out here so students can't change them
 create function request_booking(n int,at_time timestamptz,place text) returns void language sql security definer set search_path=public as $$
- insert into bookings(student,at,classes,pickup,price) values(auth.uid(),at_time,n,place,75*n-case n when 5 then 25 when 10 then 60 else 0 end)$$;
+ insert into bookings(student,at,classes,pickup,price) values(auth.uid(),at_time,n,place,80*n-case n when 5 then 25 when 10 then 60 else 0 end)$$;
 create function pay_booking(b bigint,m text,code text,path text) returns void language plpgsql security definer set search_path=public as $$
 declare off numeric:=0;
 begin
